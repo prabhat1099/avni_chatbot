@@ -6,6 +6,8 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
+
+
 def generate_summary(topic,api_key, temperature):
     os.environ["GROQ_API_KEY"] = api_key
 

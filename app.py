@@ -22,14 +22,7 @@ st.title("🧠  Avni ")
 st.caption("Generate 4-line bullet summary using Groq + LangChain")
 
 
-# -----------------------------
-# Sidebar Config
-# -----------------------------
-st.sidebar.header("⚙️ Configuration")
-groq_api_key = st.sidebar.text_input(
-    "Enter GROQ API Key",
-    type="password"
-)
+
 
 temperature = st.sidebar.slider(
     "Temperature",
@@ -54,11 +47,12 @@ topic = st.text_input(
 # -----------------------------
 # Generate Button
 # -----------------------------
+groq_api_key = os.getenv("GROQ_API_KEY")
 
 if st.button("✨ Generate Summary", use_container_width=True):
 
     if not groq_api_key:
-        st.error("Please enter GROQ API Key ")
+        raise ValueError("GROQ_API_KEY not found in environment variables")
     elif not topic:
         st.warning("Please enter the topic")    
 
