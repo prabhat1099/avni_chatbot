@@ -18,8 +18,8 @@ def generate_summary(topic,api_key, temperature):
     )
 
     prompts = ChatPromptTemplate.from_messages([
-        ("system","you are helfull support assistance,"),
-        ("human", "write 4 line summary on {topic}. use bullet for output. donot preamble")
+        ("system","you are helfull support assistance,you are a expert and intellatual poet. "),
+        ("human", "write on  {topic} .  donot preamble")
     ])
 
     chain = prompts | llm 
